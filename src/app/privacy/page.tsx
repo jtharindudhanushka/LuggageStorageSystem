@@ -16,7 +16,7 @@ const SECTIONS: Section[] = [
   {
     title: 'Who We Are',
     paras: [
-      'This website is operated by Luggage Storage Colombo (“we”, “us”), a luggage storage service based in Katunayake, Sri Lanka, with drop-off points at Hotel Thilon and Colombo (CMB) Airport.',
+      'This website is operated by Luggage Storage Colombo (“we”, “us”), a luggage storage service near Colombo (CMB) Airport, Sri Lanka, with drop-off points at Hotel Thilon and Colombo (CMB) Airport.',
       'This policy explains what personal information we collect when you use our website or storage service, why we collect it, and your rights over it. We handle personal data in line with Sri Lanka’s Personal Data Protection Act No. 9 of 2022 and, where it applies to you, the EU/UK General Data Protection Regulation.',
     ],
   },

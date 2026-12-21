@@ -42,6 +42,49 @@ const FAQ_ITEMS = [
   },
 ];
 
+/**
+ * Illustrated (not photographic) avatars for the testimonial cards — simple
+ * flat SVG people in brand-adjacent colours, so the cards don't show an empty
+ * grey dot. Decorative only: the name next to it carries the meaning.
+ */
+type AvatarKind = 'woman' | 'man' | 'family';
+
+function Person({ cx, skin, hair, shirt, hairStyle, scale = 1 }: {
+  cx: number; skin: string; hair: string; shirt: string; hairStyle: 'bun' | 'short' | 'long'; scale?: number;
+}) {
+  return (
+    <g transform={`translate(${cx} 0) scale(${scale}) translate(${-24} 0)`}>
+      <path d="M8 48c0-10 7.2-16 16-16s16 6 16 16z" fill={shirt} />
+      <rect x="20.5" y="24" width="7" height="8" rx="3" fill={skin} />
+      {hairStyle === 'long' && <path d="M12.5 19c0-8 5-12.5 11.5-12.5S35.5 11 35.5 19v10h-23z" fill={hair} />}
+      <circle cx="24" cy="18" r="8.5" fill={skin} />
+      {hairStyle === 'bun' && (<><circle cx="24" cy="6.5" r="4" fill={hair} /><path d="M15.3 17.5c0-6 3.8-9 8.7-9s8.7 3 8.7 9c-2.6-3-6-4.2-8.7-4.2s-6.1 1.2-8.7 4.2z" fill={hair} /></>)}
+      {hairStyle === 'short' && <path d="M15.4 17c0-5.6 3.6-8.6 8.6-8.6s8.6 3 8.6 8.6c-1.6-2.3-4.5-3.4-8.6-3.4s-7 1.1-8.6 3.4z" fill={hair} />}
+      {hairStyle === 'long' && <path d="M15.4 17.5c0-5.8 3.6-9 8.6-9s8.6 3.2 8.6 9c-3-2.6-5.8-3.6-8.6-3.6s-5.6 1-8.6 3.6z" fill={hair} />}
+    </g>
+  );
+}
+
+function TestimonialAvatar({ kind }: { kind: AvatarKind }) {
+  return (
+    <svg viewBox="0 0 48 48" className="size-[44px] shrink-0 rounded-full" aria-hidden="true">
+      <defs><clipPath id={`av-${kind}`}><circle cx="24" cy="24" r="24" /></clipPath></defs>
+      <g clipPath={`url(#av-${kind})`}>
+        <rect width="48" height="48" fill={kind === 'woman' ? '#fde3d2' : kind === 'man' ? '#f3eee9' : '#fbd9c2'} />
+        {kind === 'woman' && <Person cx={24} skin="#f2c9a8" hair="#d9a45b" shirt="#e8620a" hairStyle="bun" />}
+        {kind === 'man' && <Person cx={24} skin="#a8714a" hair="#1c130e" shirt="#3b2a20" hairStyle="short" />}
+        {kind === 'family' && (
+          <>
+            <Person cx={13} skin="#eac0a0" hair="#6b4329" shirt="#3b2a20" hairStyle="short" scale={0.8} />
+            <Person cx={35} skin="#eac0a0" hair="#b5652c" shirt="#e8620a" hairStyle="long" scale={0.8} />
+            <g transform="translate(0 12)"><Person cx={24} skin="#f2c9a8" hair="#b5652c" shirt="#f59e0b" hairStyle="short" scale={0.62} /></g>
+          </>
+        )}
+      </g>
+    </svg>
+  );
+}
+
 export type LandingSettings = Pick<
   PublicSettings,
   'support_whatsapp' | 'walkthrough_video_id' | 'hotel_location_label' | 'hotel_location_address'
@@ -451,14 +494,14 @@ export function LandingPage({ initialSettings }: { initialSettings: LandingSetti
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
-              { quote: 'Twelve-hour layover, two big suitcases. Dropped them at 6am, went to Negombo beach, picked them up on the way back. Cost less than a taxi ride.', name: 'Marta K.', city: 'Warsaw' },
-              { quote: 'I stored a surfboard and a suitcase for six weeks while I moved around Upcountry. Everything came back exactly as I left it.', name: 'Dinesh R.', city: 'Melbourne' },
-              { quote: 'They delivered our bags to Departures 40 minutes before check-in opened, exactly as promised. Staff messaged us on WhatsApp the whole way.', name: 'The Ellis family', city: 'Manchester' },
+              { quote: 'Twelve-hour layover, two big suitcases. Dropped them at 6am, went to Negombo beach, picked them up on the way back. Cost less than a taxi ride.', name: 'Marta K.', city: 'Warsaw', avatar: 'woman' as AvatarKind },
+              { quote: 'I stored a surfboard and a suitcase for six weeks while I moved around Upcountry. Everything came back exactly as I left it.', name: 'Dinesh R.', city: 'Melbourne', avatar: 'man' as AvatarKind },
+              { quote: 'They delivered our bags to Departures 40 minutes before check-in opened, exactly as promised. Staff messaged us on WhatsApp the whole way.', name: 'The Ellis family', city: 'Manchester', avatar: 'family' as AvatarKind },
             ].map((t) => (
               <div key={t.name} className="bg-white border border-[#ede8e3] flex flex-col gap-[22px] p-[31px] rounded-[18px]">
                 <p className="text-[#0a0a0a] text-[18px] leading-[27.9px]">&ldquo;{t.quote}&rdquo;</p>
                 <div className="flex gap-3 items-center">
-                  <span className="bg-[#f3eee9] rounded-full size-[38px] shrink-0" />
+                  <TestimonialAvatar kind={t.avatar} />
                   <div>
                     <p className="font-bold text-[#0a0a0a] text-[15px]">{t.name}</p>
                     <p className="text-[#8a8a8a] text-[13px]">{t.city}</p>
@@ -554,7 +597,7 @@ export function LandingPage({ initialSettings }: { initialSettings: LandingSetti
             <Link href="/privacy" className="text-[#5f5f5f] text-[15px] hover:text-[#0a0a0a] transition-colors">Privacy</Link>
           </div>
 
-          <p className="text-[#9a9a9a] text-[14px] whitespace-nowrap">© {new Date().getFullYear()} · Katunayake, Sri Lanka</p>
+          <p className="text-[#9a9a9a] text-[14px] whitespace-nowrap">© {new Date().getFullYear()} · Luggage Storage Colombo</p>
         </div>
       </footer>
 

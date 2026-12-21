@@ -52,7 +52,7 @@ function ConfirmationContent() {
   const handleDownloadQr = () => {
     if (!qrRef.current) return;
     const link = document.createElement('a');
-    link.download = `stowaway-pass-${bookingId}.png`;
+    link.download = `luggage-storage-colombo-pass-${bookingId}.png`;
     link.href = qrRef.current.toDataURL('image/png');
     link.click();
     notify.success('QR Pass downloaded to your device!');
