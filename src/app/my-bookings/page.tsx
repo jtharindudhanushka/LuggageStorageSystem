@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { SiteHeader } from '@/components/ui/SiteHeader';
 import { Button } from '@/components/ui/Button';
 import { formatUSD } from '@/lib/currency';
-import { DEFAULT_SETTINGS } from '@/lib/settings';
 import { notify } from '@/lib/toast';
 import type { BookingRecord } from '@/lib/db';
 import {
@@ -68,10 +67,9 @@ export default function MyBookingsPage() {
   const [error, setError] = useState('');
   const [cooldown, setCooldown] = useState(0);
 
-  const [support, setSupport] = useState({
-    phone: DEFAULT_SETTINGS.support_phone,
-    whatsapp: DEFAULT_SETTINGS.support_whatsapp,
-  });
+  // null until the admin-set numbers arrive — the Call/WhatsApp buttons stay
+  // hidden rather than ever pointing at a built-in fallback number.
+  const [support, setSupport] = useState<{ phone: string; whatsapp: string } | null>(null);
 
   const cooldownTimer = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -81,8 +79,8 @@ export default function MyBookingsPage() {
       .then((data) => {
         if (data?.settings) {
           setSupport({
-            phone: data.settings.support_phone ?? DEFAULT_SETTINGS.support_phone,
-            whatsapp: data.settings.support_whatsapp ?? DEFAULT_SETTINGS.support_whatsapp,
+            phone: data.settings.support_phone ?? '',
+            whatsapp: data.settings.support_whatsapp ?? '',
           });
         }
       })
@@ -183,7 +181,7 @@ export default function MyBookingsPage() {
     setError('');
   };
 
-  const waHref = `https://wa.me/${support.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(
+  const waHref = support && `https://wa.me/${support.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(
     'Hello Luggage Storage Colombo support, I have a question about my booking.',
   )}`;
 
@@ -206,16 +204,20 @@ export default function MyBookingsPage() {
           </div>
 
           <div className="flex items-center gap-2.5 w-full md:w-auto flex-shrink-0">
+            {support?.phone && (
             <a href={`tel:${support.phone.replace(/[^\d+]/g, '')}`} className="flex-1 md:flex-none">
               <Button variant="secondary" size="md" className="w-full">
                 <Phone className="w-4 h-4 text-orange-600" /> Call
               </Button>
             </a>
+            )}
+            {support?.whatsapp && waHref && (
             <a href={waHref} target="_blank" rel="noopener noreferrer" className="flex-1 md:flex-none">
               <Button variant="primary" size="md" className="w-full">
                 <MessageSquare className="w-4 h-4" /> WhatsApp
               </Button>
             </a>
+            )}
           </div>
         </div>
 
@@ -235,7 +237,7 @@ export default function MyBookingsPage() {
                   type="text"
                   value={contact}
                   onChange={(e) => setContact(e.target.value)}
-                  placeholder="+94 77 123 4567 or you@example.com"
+                  placeholder="Your phone number or email address"
                   autoComplete="tel"
                   className="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-sm font-semibold
                              text-slate-900 placeholder-slate-400 focus:outline-none focus:border-orange-600

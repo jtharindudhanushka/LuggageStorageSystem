@@ -813,7 +813,7 @@ function BookingWizard() {
                           <div className="flex-1">
                             <input
                               type="tel"
-                              placeholder="77 123 4567"
+                              placeholder="WhatsApp number"
                               value={whatsappNo}
                               onChange={(e) => { setWhatsappNo(e.target.value); setWhatsappError(''); }}
                               className={`w-full bg-slate-50 border rounded-xl px-4 py-3.5 text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none transition-all ${

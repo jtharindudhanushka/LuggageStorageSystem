@@ -145,7 +145,7 @@ function ConfirmationContent() {
             <div className="p-6 sm:p-8 bg-white grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs font-semibold">
               <div>
                 <p className="text-slate-400 font-bold uppercase tracking-wider text-[10px] mb-1">Customer Contact</p>
-                <p className="text-slate-900 font-extrabold text-sm">{booking?.phone || '+94 77 555 1234'}</p>
+                <p className="text-slate-900 font-extrabold text-sm">{booking?.phone || '—'}</p>
                 {booking?.email && <p className="text-slate-500 font-medium mt-0.5">{booking.email}</p>}
               </div>
 

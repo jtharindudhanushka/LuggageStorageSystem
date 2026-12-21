@@ -389,8 +389,8 @@ insert into public.app_settings (key, value, value_type, label, description, cat
   ('booking_horizon_days',     '365',   'number',  'Booking Horizon (days)',     'How far into the future a drop-off may be scheduled.',                                  'limits',  1, 3650),
   ('usd_to_lkr_rate',          '320',   'number',  'USD to LKR Fallback Rate',   'Used when the live exchange-rate feed is unavailable.',                                 'currency', 1, 100000),
   ('exchange_rate_live',       'true',  'boolean', 'Use Live Exchange Rate',     'Fetch the USD/LKR rate from the live feed. When off, the fallback rate above is used.',  'currency', null, null),
-  ('support_phone',            '"+94770000000"', 'string', 'Support Phone',      'Shown to customers and used for the click-to-call action.',                             'support', null, null),
-  ('support_whatsapp',         '"+94770000000"', 'string', 'Support WhatsApp',   'Number behind the WhatsApp support button.',                                            'support', null, null),
+  ('support_phone',            '"+61424527798"', 'string', 'Support Phone',      'Shown to customers and used for the click-to-call action.',                             'support', null, null),
+  ('support_whatsapp',         '"+61424527798"', 'string', 'Support WhatsApp',   'Number behind the WhatsApp support button.',                                            'support', null, null),
   ('turnstile_enabled',        'false', 'boolean', 'Cloudflare Turnstile',       'Require a Turnstile challenge on booking creation. Needs the Turnstile env vars set.',   'security', null, null),
   ('booking_rate_limit',       '10',    'number',  'Bookings Per IP / Hour',     'Rate limit on booking creation per client IP.',                                         'security', 1, 1000),
   ('ops_window_hours',         '48',    'number',  'Operations Window (hours)',  'How far ahead the staff dashboard looks for upcoming drop-offs and pick-ups.',           'operations', 1, 720)

@@ -289,7 +289,7 @@ export default function CheckoutPage() {
 
   // Customer Contact Info
   const customerName = sessionData?.fullName || booking?.fullName || 'Valued Guest';
-  const customerPhone = sessionData?.phone || booking?.phone || '+94 77 123 4567';
+  const customerPhone = sessionData?.phone || booking?.phone || '';
   const customerEmail = sessionData?.email || booking?.email || '';
   const customerPassport = sessionData?.passportNo || booking?.passportNo || '';
 

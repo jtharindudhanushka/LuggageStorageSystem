@@ -9,7 +9,7 @@ import { Plane, ShieldCheck, Wallet, Lock, CalendarClock, Clock, MapPinned, Plan
 /** Photo for the airport pickup card — null shows a placeholder icon instead. */
 const AIRPORT_PICKUP_IMAGE: string | null = '/landing/airport-pickup.webp';
 import type { ItemTier } from '@/components/booking/ItemSelector';
-import { DEFAULT_SETTINGS, type PublicSettings } from '@/lib/settings';
+import type { PublicSettings } from '@/lib/settings';
 import { SiteHeader } from '@/components/ui/SiteHeader';
 import { notify } from '@/lib/toast';
 
@@ -42,15 +42,20 @@ const FAQ_ITEMS = [
   },
 ];
 
-export function LandingPage() {
+export type LandingSettings = Pick<
+  PublicSettings,
+  'support_whatsapp' | 'walkthrough_video_id' | 'hotel_location_label' | 'hotel_location_address'
+>;
+
+export function LandingPage({ initialSettings }: { initialSettings: LandingSettings }) {
   const router = useRouter();
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [tiers, setTiers] = useState<ItemTier[] | null>(null);
-  const [whatsapp, setWhatsapp] = useState(DEFAULT_SETTINGS.support_whatsapp);
-  const [videoId, setVideoId] = useState(DEFAULT_SETTINGS.walkthrough_video_id);
+  const [whatsapp, setWhatsapp] = useState(initialSettings.support_whatsapp);
+  const [videoId, setVideoId] = useState(initialSettings.walkthrough_video_id);
   const [videoPlaying, setVideoPlaying] = useState(false);
-  const [hotelLabel, setHotelLabel] = useState(DEFAULT_SETTINGS.hotel_location_label);
-  const [hotelAddress, setHotelAddress] = useState(DEFAULT_SETTINGS.hotel_location_address);
+  const [hotelLabel, setHotelLabel] = useState(initialSettings.hotel_location_label);
+  const [hotelAddress, setHotelAddress] = useState(initialSettings.hotel_location_address);
 
   useEffect(() => {
     fetch('/api/item-tiers')

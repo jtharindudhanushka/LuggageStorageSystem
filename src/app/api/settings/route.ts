@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache';
 import { getSettings, invalidateSettingsCache, toPublicSettings, DEFAULT_SETTINGS } from '@/lib/settings';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { requireSuperAdmin } from '@/lib/auth/guard';
@@ -109,6 +110,8 @@ export async function PATCH(req: Request) {
     }
 
     invalidateSettingsCache();
+    // The landing page bakes the contact number etc. into its HTML — refresh it now.
+    revalidatePath('/');
 
     await writeAudit({
       tableName: 'app_settings',
