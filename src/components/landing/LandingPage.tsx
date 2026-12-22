@@ -11,6 +11,7 @@ const AIRPORT_PICKUP_IMAGE: string | null = '/landing/airport-pickup.webp';
 import type { ItemTier } from '@/components/booking/ItemSelector';
 import type { PublicSettings } from '@/lib/settings';
 import { SiteHeader } from '@/components/ui/SiteHeader';
+import { LogoMark } from '@/components/ui/LogoMark';
 import { notify } from '@/lib/toast';
 
 const TIER_IMAGES = ['/landing/item-small.png', '/landing/item-medium.png', '/landing/item-large.png', '/landing/item-odd.png'];
@@ -578,14 +579,8 @@ export function LandingPage({ initialSettings }: { initialSettings: LandingSetti
       <footer className="bg-[#fafafa] border-t border-[#efefef] px-6 md:px-10 lg:px-14 xl:px-20 2xl:px-28 py-10">
         <div className="max-w-[1100px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
           <Link href="/" className="flex items-center gap-3">
-            <span className="bg-[#e8620a] flex items-center justify-center rounded-[9px] size-8 shrink-0">
-              <span className="flex gap-[2px] items-end">
-                <span className="bg-white h-[9px] w-1 rounded-[1px]" />
-                <span className="bg-white h-[13px] w-1 rounded-[1px]" />
-                <span className="bg-white h-[11px] w-1 rounded-[1px]" />
-              </span>
-            </span>
-            <span className="font-extrabold text-[#0a0a0a] text-[16px] tracking-[-0.32px]">Luggage Storage Colombo</span>
+            <LogoMark className="h-10" />
+            <span className="font-extrabold text-[#0a0a0a] text-[16px] tracking-[-0.32px] whitespace-nowrap">Luggage Storage Colombo</span>
           </Link>
 
           <div className="flex flex-wrap justify-center gap-x-7 gap-y-2 items-center">

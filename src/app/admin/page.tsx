@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { formatUSD } from '@/lib/currency';
+import { LogoMark } from '@/components/ui/LogoMark';
 import { SettingsPanel } from '@/components/admin/SettingsPanel';
 import { CatalogEditor, type FieldDef } from '@/components/admin/CatalogEditor';
 import { TimeSlotsPanel } from '@/components/admin/TimeSlotsPanel';
@@ -13,7 +14,7 @@ import { UsersPanel } from '@/components/admin/UsersPanel';
 import { itemTiersApi, locationsApi, addonsApi } from '@/lib/admin/api';
 import type { ItemTierRow, LocationRow, AddonRow } from '@/lib/supabase/types';
 import {
-  Luggage, MapPin, Plane, Clock, LogOut, ShieldCheck,
+  Luggage, MapPin, Plane, Clock, LogOut,
   SlidersHorizontal, ClipboardList, ScrollText, Menu, X, Wallet, UsersRound,
 } from 'lucide-react';
 
@@ -147,9 +148,7 @@ export default function AdminPanel() {
               {navOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
 
-            <div className="w-7 h-7 bg-orange-600 rounded-full flex items-center justify-center flex-shrink-0">
-              <ShieldCheck className="w-4 h-4 text-white" />
-            </div>
+            <LogoMark onDark className="h-9" />
             <div className="min-w-0">
               <span className="text-[10px] font-bold text-orange-400 uppercase tracking-widest">Luggage Storage Colombo</span>
               <p className="text-sm font-extrabold text-white leading-none truncate">Control Panel</p>

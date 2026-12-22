@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
+import { LogoMark } from '@/components/ui/LogoMark';
 
 interface SiteHeaderProps {
   /** Whether nav links point to in-page hashes (landing) or `/#hash` (other pages). */
@@ -27,15 +28,9 @@ export function SiteHeader({ variant = 'page', showStaffLogin = false }: SiteHea
 
   return (
     <header className="sticky top-0 z-50 bg-white/92 backdrop-blur-[6px] border-b border-[#efefef]">
-      <div className="max-w-[1100px] mx-auto flex items-center justify-between px-6 md:px-10 lg:px-14 xl:px-20 2xl:px-28 py-4">
-        <Link href="/" className="flex items-center gap-3">
-          <span className="bg-[#e8620a] flex items-center justify-center rounded-[10px] size-[38px] shrink-0">
-            <span className="flex gap-[2px] items-end">
-              <span className="bg-white h-[11px] w-[5px] rounded-[1px]" />
-              <span className="bg-white h-[16px] w-[5px] rounded-[1px]" />
-              <span className="bg-white h-[13px] w-[5px] rounded-[1px]" />
-            </span>
-          </span>
+      <div className="max-w-[1100px] mx-auto flex items-center justify-between px-6 md:px-10 lg:px-14 xl:px-20 2xl:px-28 py-3">
+        <Link href="/" aria-label="Luggage Storage Colombo" className="flex items-center gap-3">
+          <LogoMark className="h-[46px]" />
           <span className="hidden sm:inline font-extrabold text-[#0a0a0a] text-[19px] tracking-[-0.38px] whitespace-nowrap">
             Luggage Storage Colombo
           </span>

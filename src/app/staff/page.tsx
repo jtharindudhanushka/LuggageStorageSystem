@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/Button';
 import { formatUSD } from '@/lib/currency';
+import { LogoMark } from '@/components/ui/LogoMark';
 import { bookingRef } from '@/lib/format';
 import { createClient } from '@/lib/supabase/client';
 import { notify } from '@/lib/toast';
@@ -11,7 +12,7 @@ import { CashCollectButton } from '@/components/admin/CashCollectButton';
 import { PayLinkButton } from '@/components/admin/PayLinkButton';
 import { QrScanButton } from '@/components/staff/QrScanButton';
 import {
-  Box, Plane, MapPin, LogOut, Briefcase, RefreshCw, Phone, MessageCircle,
+  Box, Plane, MapPin, LogOut, RefreshCw, Phone, MessageCircle,
   Search, Clock, AlertTriangle, PackageCheck, CheckCircle2, User, FileText, Mail,
   ChevronDown, ChevronRight, Shield, X, Pencil, SearchX,
 } from 'lucide-react';
@@ -175,9 +176,7 @@ export default function StaffDashboard() {
       <header className="bg-[#1C130E] text-white sticky top-0 z-40 border-b border-stone-800 shadow-lg">
         <div className="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 py-3 gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-7 h-7 bg-orange-600 rounded-full flex items-center justify-center flex-shrink-0">
-              <Briefcase className="w-4 h-4 text-white" />
-            </div>
+            <LogoMark onDark className="h-9" />
             <div className="min-w-0">
               <span className="text-[10px] font-bold text-orange-400 uppercase tracking-widest">Luggage Storage Colombo</span>
               <p className="text-sm font-extrabold text-white leading-none truncate">Operations</p>
